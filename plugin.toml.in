@@ -1,0 +1,15 @@
+id = "net.voidvideo.projector_control"
+version = "0.1.0"
+sdk_version = "0.1.0"
+minimum_host_version = "20263.0.0"
+development_only = false
+requested_capabilities = [
+    "network",
+    "bus.read:config/net.voidvideo.projector_control/settings",
+    "config.write:config/net.voidvideo.projector_control/settings",
+    "bus.publish:plugin/net.voidvideo.projector_control/ui",
+    "bus.publish:plugin/net.voidvideo.projector_control/state/status",
+    "bus.publish:plugin/net.voidvideo.projector_control/state/presentation",
+]
+facets = ["service"]
+activation = "manual"

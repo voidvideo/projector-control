@@ -1,0 +1,28 @@
+[package]
+name = "projector_control"
+version = "0.1.0"
+edition = "2024"
+description = "VoidVideo projector control plugin built on display-control (JVC D-ILA and Vivitek)"
+license = "LGPL-3.0-or-later"
+repository = "https://github.com/voidvideo/projector-control"
+publish = false
+
+[lib]
+name = "voidvideo_projector_control"
+crate-type = ["cdylib"]
+
+[dependencies]
+# Switch to `display-control = { version = "0.1", features = ["tcp"] }` once v0.1.0 is published on crates.io.
+display-control = { git = "https://github.com/voidvideo/display-control.git", rev = "53a6b30bec82498da4a4f19429e1759306a0e6b7", features = ["tcp"] }
+void_plugin = { package = "voidvideo-plugin", version = "0.1" }
+rmpv = { version = "1", features = ["with-serde"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["rt", "net", "time", "sync", "macros"] }
+
+[dev-dependencies]
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "net", "time", "sync", "io-util", "macros"] }
+void_plugin = { package = "voidvideo-plugin", version = "0.1", features = ["test-support"] }
+
+[profile.release]
+panic = "unwind"

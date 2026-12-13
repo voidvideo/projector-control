@@ -1,0 +1,5 @@
+/target/
+# Local overrides (for example a [patch.crates-io] to an unpublished SDK).
+/.cargo/config.toml
+# The plugin builds as a member of the application workspace, whose lock governs.
+/Cargo.lock
