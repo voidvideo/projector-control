@@ -201,8 +201,12 @@ pub(crate) struct ProjectorPlugin {
 impl ProjectorPlugin {
     pub(crate) fn descriptor() -> &'static [u8] {
         void_plugin::plugin_descriptor!(
-            void_plugin::descriptor::Descriptor::new(PLUGIN_ID, PLUGIN_NAME, PLUGIN_VERSION)
-                .facet(void_plugin::descriptor::Facet::Service)
+            void_plugin::descriptor::Descriptor::new(
+                "net.voidvideo.projector_control",
+                "Projector Control",
+                PLUGIN_VERSION,
+            )
+            .facet(void_plugin::descriptor::Facet::Service)
         )
     }
 

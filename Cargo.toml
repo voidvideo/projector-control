@@ -23,6 +23,3 @@ tokio = { version = "1", features = ["rt", "net", "time", "sync", "macros"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt", "net", "time", "sync", "io-util", "macros"] }
 void_plugin = { package = "voidvideo-plugin", version = "0.1", features = ["test-support"] }
-
-[profile.release]
-panic = "unwind"
