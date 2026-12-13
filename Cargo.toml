@@ -12,8 +12,7 @@ name = "voidvideo_projector_control"
 crate-type = ["cdylib"]
 
 [dependencies]
-# Switch to `display-control = { version = "0.1", features = ["tcp"] }` once v0.1.0 is published on crates.io.
-display-control = { git = "https://github.com/voidvideo/display-control.git", rev = "53a6b30bec82498da4a4f19429e1759306a0e6b7", features = ["tcp"] }
+display-control = { version = "0.1", features = ["tcp"] }
 void_plugin = { package = "voidvideo-plugin", version = "0.1" }
 rmpv = { version = "1", features = ["with-serde"] }
 serde = { version = "1", features = ["derive"] }
